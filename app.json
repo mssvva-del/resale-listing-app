@@ -1,0 +1,67 @@
+{
+  "expo": {
+    "name": "Resale Listing Generator",
+    "slug": "reseller-helper",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "scheme": "resalelisting",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.prisra.resellerhelper",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleAllowMixedLocalizations": true
+      }
+    },
+    "android": {
+      "package": "com.prisra.resellerhelper",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-foreground.png",
+        "backgroundColor": "#FAC807"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "To photograph the item and write its listing.",
+          "photosPermission": "To choose photos of the item or a screenshot of your sales.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/android-foreground.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#FAC807"
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "baseUrl": "/apps/resale-listing-generator/app"
+    },
+    "owner": "sergmols",
+    "backgroundColor": "#FFFFFF",
+    "extra": {
+      "eas": {
+        "projectId": "7bfd2f34-d5b8-4ad8-9741-1de0fc553c08"
+      }
+    }
+  }
+}
