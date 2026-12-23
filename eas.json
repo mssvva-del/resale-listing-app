@@ -11,6 +11,10 @@
       },
       "env": {
         "EXPO_PUBLIC_API": "https://guidesdaily.com/apps/resale-listing-generator/api/rh"
+      },
+      "android": {
+        "credentialsSource": "local",
+        "buildType": "app-bundle"
       }
     }
   }
