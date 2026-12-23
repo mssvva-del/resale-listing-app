@@ -24,9 +24,11 @@ appId: com.prisra.resellerhelper
 - extendedWaitUntil: { visible: "See plans", timeout: 20000 }
 - takeScreenshot: out/6_account
 - tapOn: "See plans"
-- extendedWaitUntil: { visible: "Restore purchases", timeout: 20000 }
+- extendedWaitUntil: { visible: "Reseller", timeout: 20000 }
 - waitForAnimationToEnd: { timeout: 6000 }
 - takeScreenshot: out/7_plans
+- scrollUntilVisible: { element: "Restore purchases", direction: DOWN }
+- takeScreenshot: out/7b_restore
 - stopApp
 - launchApp: { clearState: false }
 - extendedWaitUntil: { visible: "From photo to listing", timeout: 60000 }
