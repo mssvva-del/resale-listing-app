@@ -20,7 +20,7 @@ const agreed = () => new Promise<boolean>((ok) => { if (Platform.OS === 'web' ||
 export async function pick(camera: boolean, many = 1, shot = false): Promise<Pic[]> {
   if (!await agreed()) return [];
   if (camera && Platform.OS !== 'web' && !(await Picker.requestCameraPermissionsAsync()).granted) throw new Denied();
-  const o: Picker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, allowsMultipleSelection: many > 1, selectionLimit: many };
+  const o: Picker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, allowsMultipleSelection: many > 1, selectionLimit: many, preferredAssetRepresentationMode: Picker.UIImagePickerPreferredAssetRepresentationMode.Current }; // the original file: iOS would convert it first, and jpeg() does that anyway
   const r = camera ? await Picker.launchCameraAsync(o) : await Picker.launchImageLibraryAsync(o);
   if (r.canceled) return [];
   return Promise.all(r.assets.slice(0, many).map(async (a) => ({ uri: a.uri, w: a.width, h: a.height, b64: await jpeg(a.uri, a.width, a.height, shot ? 2000 : 1024, shot ? 0.85 : 0.75) })));

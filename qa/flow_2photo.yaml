@@ -14,6 +14,8 @@ appId: com.prisra.resellerhelper
 - runFlow: { when: { visible: "This app can only access the photos you select" , notVisible: "Add \\(1\\)|Done" }, commands: [ { tapOn: { point: "16%,24%" } } ] }
 - takeScreenshot: out/22_picked
 - tapOn: { text: "Add|Done|Add \\(1\\)", optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: out/22b_after
 - extendedWaitUntil: { visible: "Copy title", timeout: 90000 }
 - takeScreenshot: out/23_listing
 - scrollUntilVisible: { element: "Report this text", direction: DOWN }

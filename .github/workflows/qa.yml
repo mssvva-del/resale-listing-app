@@ -55,7 +55,7 @@ jobs:
           UDID=$(xcrun simctl list devices available -j | python3 -c "import sys,json;print([d['udid'] for v in json.load(sys.stdin)['devices'].values() for d in v if d['name'].startswith('iPhone')][-1])")
           xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b; xcrun simctl install "$UDID" dd/Build/Products/Release-iphonesimulator/*.app
           R=0; bash qa/run.sh || R=$?
-          xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate 'process CONTAINS "Resale" OR subsystem == "com.facebook.react.log"' 2>/dev/null | tail -3000 > qa/out/log.txt; exit $R
+          xcrun simctl spawn "$UDID" log show --last 25m --style compact --predicate '(process CONTAINS "Resale" OR subsystem == "com.facebook.react.log") AND NOT subsystem BEGINSWITH "com.apple.dt.xctest"' 2>/dev/null | tail -3000 > qa/out/log.txt; exit $R
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: out-ios, path: qa/out, retention-days: 7, include-hidden-files: true }

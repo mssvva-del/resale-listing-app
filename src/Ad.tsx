@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Linking, Platform, ScrollView, View } from 'react-native';
 import { listing, prices, textsOf, track, type Draft } from './api';
 import { day, items, M, num, range, ownRange, quart, type Item } from './core';
@@ -19,8 +19,15 @@ export default function Ad({ st, pay }: { st: State; pay: (why: string) => void 
     setBusy(true); setErr(null);
     try { const r = await listing(p.map((x) => x.b64)); setD(r); setBrand(r.brand); setSize(r.size); } catch (e) { setErr(e); if (limited(e)) pay('listing'); } finally { setBusy(false); }
   }
-  async function shoot(cam: boolean) { try { const p = await pick(cam, cam ? 1 : 4); if (!p.length) return; reset(); setPics(p); await run(p); } catch (e) { setErr(e); } }
+  // The phone may need a while to hand over a photo (iCloud): show that, and let the person leave. A late answer of a cancelled turn is dropped.
+  const turn = useRef(0), [wait, setWait] = useState(false);
+  async function shoot(cam: boolean) {
+    const n = ++turn.current; setWait(Platform.OS !== 'web'); setErr(null);
+    try { const p = await pick(cam, cam ? 1 : 4); if (n !== turn.current) return; setWait(false); if (!p.length) return; reset(); setPics(p); await run(p); } catch (e) { if (n === turn.current) { setWait(false); setErr(e); } }
+  }
 
+
+  if (wait) return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 20, padding: 24 }}><ActivityIndicator color={C.ink} /><Btn kind="text" label={T.cancel} onPress={() => { turn.current++; setWait(false); }} /></View>;
   if (busy) return <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 20, padding: 24 }}>{pics[0] && <Image source={{ uri: pics[0].uri }} style={{ width: 220, height: 220, borderRadius: 18 }} />}<ActivityIndicator color={C.ink} /><Tx b size={18}>{T.ad.reading[step]}</Tx></View>;
   if (d && d.blocked !== 'no') return <ScrollView contentContainerStyle={{ padding: 18, gap: 14 }}><Image source={{ uri: pics[0].uri }} style={{ width: '100%', height: 260, borderRadius: 16 }} /><Note bad>{T.ad.blocked[d.blocked] ?? T.err.other}</Note><Btn kind="tag" label={T.ad.again} onPress={reset} /></ScrollView>;
   if (d) {
