@@ -7,10 +7,11 @@ appId: com.prisra.resellerhelper
 - extendedWaitUntil: { visible: "Add by hand", timeout: 20000 }
 - tapOn: "Add by hand"
 - extendedWaitUntil: { visible: "New item", timeout: 20000 }
-- tapOn: "What is it"
+- tapOn: { point: "50%,21%" } # the field under its label
 - inputText: "Red wool scarf"
+- assertVisible: "Red wool scarf"
 - takeScreenshot: out/2_form
-- hideKeyboard: { optional: true }
+- tapOn: { text: "New item", optional: true }
 - tapOn: "Save"
 - extendedWaitUntil: { visible: "Red wool scarf", timeout: 20000 }
 - takeScreenshot: out/3_stock

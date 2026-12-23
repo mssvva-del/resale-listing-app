@@ -44,5 +44,6 @@ export function Sheet({ title, onClose, children, foot }: { title: string; onClo
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, paddingTop: 6, gap: 14, paddingBottom: 40 }}>{children}</ScrollView>
     {!!foot && <View style={{ padding: 14, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.line, backgroundColor: C.card }}>{foot}</View>}</View></SafeAreaView></Modal>;
 }
-export function ask(msg: string, yes: string, fn: () => void) { if (Platform.OS === 'web') { if (window.confirm(msg)) fn(); } else Alert.alert(msg, '', [{ text: T.cancel, style: 'cancel' }, { text: yes, style: 'destructive', onPress: fn }]); }
+// The text goes in the message: Android cuts a title after two lines.
+export function ask(msg: string, yes: string, fn: () => void) { if (Platform.OS === 'web') { if (window.confirm(msg)) fn(); } else Alert.alert('', msg, [{ text: T.cancel, style: 'cancel' }, { text: yes, style: 'destructive', onPress: fn }]); }
 export function useBack(fn: (() => void) | null) { useEffect(() => { if (!fn || Platform.OS !== 'android') return; const h = BackHandler.addEventListener('hardwareBackPress', () => { fn(); return true; }); return () => h.remove(); }, [fn]); }

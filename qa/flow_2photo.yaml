@@ -5,6 +5,7 @@ appId: com.prisra.resellerhelper
 - extendedWaitUntil: { visible: "From photo to listing", timeout: 120000 }
 - tapOn: "Choose photos"
 - extendedWaitUntil: { visible: "Continue", timeout: 20000 }
+- assertVisible: "To write the listing.*Continue\\?"
 - takeScreenshot: out/20_consent
 - tapOn: "Continue"
 - waitForAnimationToEnd: { timeout: 8000 }

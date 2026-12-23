@@ -16,7 +16,7 @@ export interface Pic { uri: string; b64: string; w: number; h: number }
 export class Denied extends Error {}
 /** Photos sent to the model: up to 1024 px, so four of them fit the request. Screenshots stay larger, the text must be readable. */
 /** The stores ask for a clear yes before a photo goes to an AI service: asked once, in the app only (the site says it next to the button). */
-const agreed = () => new Promise<boolean>((ok) => { if (Platform.OS === 'web' || get().consent) return ok(true); Alert.alert(T.store.consent, '', [{ text: T.cancel, style: 'cancel', onPress: () => ok(false) }, { text: T.store.yes, onPress: () => { set({ consent: true }); ok(true); } }], { onDismiss: () => ok(false) }); });
+const agreed = () => new Promise<boolean>((ok) => { if (Platform.OS === 'web' || get().consent) return ok(true); Alert.alert('', T.store.consent, [{ text: T.cancel, style: 'cancel', onPress: () => ok(false) }, { text: T.store.yes, onPress: () => { set({ consent: true }); ok(true); } }], { onDismiss: () => ok(false) }); });
 export async function pick(camera: boolean, many = 1, shot = false): Promise<Pic[]> {
   if (!await agreed()) return [];
   if (camera && Platform.OS !== 'web' && !(await Picker.requestCameraPermissionsAsync()).granted) throw new Denied();
