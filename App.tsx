@@ -11,7 +11,7 @@ import Money from './src/Money';
 import { initStore } from './src/purchases';
 import Stock from './src/Stock';
 import { get, load, set, subscribe } from './src/store';
-import { Btn, C, Note, Row, useBack } from './src/ui';
+import { Btn, C, Col, Note, Row, useBack } from './src/ui';
 
 type Tab = keyof typeof T.tabs;
 export default function App() {
@@ -21,11 +21,11 @@ export default function App() {
   if (!st.ready || !ok) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   const P = { st, pay: setWhy, go: setTab };
   // Every tab stays mounted, so a listing in progress survives a look at the stock.
-  return <SafeAreaProvider><StatusBar style="dark" /><SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><View style={{ flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
+  return <SafeAreaProvider><StatusBar style="dark" /><SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><Col>
     <Row s={{ justifyContent: 'space-between', paddingHorizontal: 18, paddingTop: 6 }}><Text style={{ fontWeight: '800', fontSize: 16, color: C.ink, backgroundColor: C.tag, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 7, overflow: 'hidden' }}>{T.short}</Text><Btn kind="text" label={T.me.h} onPress={() => setMe(true)} /></Row>
     {st.unread && <Note bad>{T.err.unread}</Note>}{st.syncFailed && <Note bad>{T.err.sync}</Note>}
     {st.saveFailed && <Note bad>{T.err.full}</Note>}
     {([['ad', Ad], ['stock', Stock], ['money', Money], ['lots', Lots]] as const).map(([k, S]) => <View key={k + (st.market ?? '')} style={{ flex: 1, display: tab === k ? 'flex' : 'none' }}><S {...P} /></View>)}
     <View role="tablist" style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: C.line, backgroundColor: C.card }}>{(Object.keys(T.tabs) as Tab[]).map((k) => <Pressable key={k} role="tab" aria-selected={tab === k} onPress={() => setTab(k)} style={{ flex: 1, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 5 }}><View style={{ width: 28, height: 4, borderRadius: 2, backgroundColor: tab === k ? C.tag : 'transparent' }} /><Text style={{ fontSize: 14, fontWeight: tab === k ? '800' : '500', color: tab === k ? C.ink : C.dim }}>{T.tabs[k]}</Text></Pressable>)}</View>
-  </View></SafeAreaView>{me && <Me st={st} onClose={() => setMe(false)} pay={() => { setMe(false); setWhy(''); }} />}{why !== null && <Pay st={st} why={why} onClose={() => setWhy(null)} />}</SafeAreaProvider>;
+  </Col></SafeAreaView>{me && <Me st={st} onClose={() => setMe(false)} pay={() => { setMe(false); setWhy(''); }} />}{why !== null && <Pay st={st} why={why} onClose={() => setWhy(null)} />}</SafeAreaProvider>;
 }

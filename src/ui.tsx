@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { Alert, Animated, BackHandler, Easing, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle, type ViewStyle } from 'react-native';
+import { Alert, Animated, BackHandler, Easing, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextStyle, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { T } from './i18n';
 // A price tag: yellow label, ink text. Green and red are kept for money only.
@@ -38,11 +38,13 @@ export function Count({ to, show, style }: { to: number; show: (n: number) => st
   useEffect(() => { const a = from.current, t0 = Date.now(); let id = 0; const step = () => { const p = Math.min(1, (Date.now() - t0) / 600), e = 1 - (1 - p) ** 3; from.current = a + (to - a) * e; setN(p === 1 ? to : from.current); if (p < 1) id = requestAnimationFrame(step); }; step(); return () => cancelAnimationFrame(id); }, [to]);
   return <Text style={style} accessibilityLabel={show(to)}>{show(n)}</Text>;
 }
+/** The page column. Lifts its bottom buttons above the phone keyboard. */
+export const Col = ({ children }: { children: ReactNode }) => <KeyboardAvoidingView behavior="padding" style={{ flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' }}>{children}</KeyboardAvoidingView>;
 export function Sheet({ title, onClose, children, foot }: { title: string; onClose: () => void; children: ReactNode; foot?: ReactNode }) {
-  return <Modal animationType="slide" onRequestClose={onClose} transparent={false}><SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><View style={{ flex: 1, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
+  return <Modal animationType="slide" onRequestClose={onClose} transparent={false}><SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}><Col>
     <Row s={{ justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 8 }}><View style={{ flex: 1 }}><H size={22}>{title}</H></View><Btn kind="text" label={T.close} onPress={onClose} /></Row>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: 18, paddingTop: 6, gap: 14, paddingBottom: 40 }}>{children}</ScrollView>
-    {!!foot && <View style={{ padding: 14, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.line, backgroundColor: C.card }}>{foot}</View>}</View></SafeAreaView></Modal>;
+    {!!foot && <View style={{ padding: 14, borderTopWidth: StyleSheet.hairlineWidth, borderColor: C.line, backgroundColor: C.card }}>{foot}</View>}</Col></SafeAreaView></Modal>;
 }
 // The text goes in the message: Android cuts a title after two lines.
 export function ask(msg: string, yes: string, fn: () => void) { if (Platform.OS === 'web') { if (window.confirm(msg)) fn(); } else Alert.alert('', msg, [{ text: T.cancel, style: 'cancel' }, { text: yes, style: 'destructive', onPress: fn }]); }

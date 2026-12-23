@@ -18,3 +18,6 @@ appId: com.prisra.resellerhelper
 - takeScreenshot: out/23_listing
 - scrollUntilVisible: { element: "Report this text", direction: DOWN }
 - takeScreenshot: out/24_report
+- tapOn: { text: "It cost you \\(optional\\)", index: 1, optional: true }
+- waitForAnimationToEnd: { timeout: 3000 }
+- takeScreenshot: out/25_keyboard

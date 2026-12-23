@@ -11,8 +11,7 @@ appId: com.prisra.resellerhelper
 - inputText: "Red wool scarf"
 - assertVisible: "Red wool scarf"
 - takeScreenshot: out/2_form
-- tapOn: { text: "New item", optional: true }
-- tapOn: "Save"
+- tapOn: "Save" # with the keyboard open
 - extendedWaitUntil: { visible: "Red wool scarf", timeout: 20000 }
 - takeScreenshot: out/3_stock
 - tapOn: "Profit"
