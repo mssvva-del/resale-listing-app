@@ -12,7 +12,8 @@
       "bundleIdentifier": "com.prisra.resellerhelper",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDisplayName": "Resale Listing"
       }
     },
     "android": {

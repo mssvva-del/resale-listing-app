@@ -1,0 +1,18 @@
+appId: com.prisra.resellerhelper
+---
+- launchApp: { clearState: true, permissions: { all: allow } }
+- addMedia: [ "photo.jpg" ]
+- extendedWaitUntil: { visible: "From photo to listing", timeout: 120000 }
+- tapOn: "Choose photos"
+- extendedWaitUntil: { visible: "Continue", timeout: 20000 }
+- takeScreenshot: out/20_consent
+- tapOn: "Continue"
+- waitForAnimationToEnd: { timeout: 8000 }
+- takeScreenshot: out/21_picker
+- tapOn: { text: ".*[Pp]hoto(,| taken).*", index: 0, optional: true }
+- takeScreenshot: out/22_picked
+- tapOn: { text: "Add|Done|Add \\(1\\)", optional: true }
+- extendedWaitUntil: { visible: "Copy title", timeout: 90000 }
+- takeScreenshot: out/23_listing
+- scrollUntilVisible: { element: "Report this text", direction: DOWN }
+- takeScreenshot: out/24_report
