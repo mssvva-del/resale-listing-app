@@ -13,7 +13,7 @@ async function call<T>(body: object): Promise<T> {
   return j;
 }
 export interface Draft { blocked: string; what: string; category: string; color: string; brand: string; model: string; size: string; needs_size: boolean; condition: string; flaws: string[]; title_vinted: string; text_vinted: string; title_second: string; text_second: string; hashtags: string[]; price_low: number; price_high: number; left: number }
-export const listing = async (images: string[]) => { const d = await call<Draft>({ op: 'listing', images }); set({ left: d.left, listings: get().listings + 1 }); track(get().listings === 1 ? 'first_listing' : 'second_listing'); return d; };
+export const listing = async (images: string[]) => { track('photo'); const d = await call<Draft>({ op: 'listing', images }); set({ left: d.left, listings: get().listings + 1 }); track(get().listings === 1 ? 'first_listing' : 'second_listing'); return d; };
 export const scan = (image: string) => call<{ kind: string; platform: Market; rows: Row[] }>({ op: 'scan', image, today: day() });
 export const prices = (image: string) => call<{ prices: number[] }>({ op: 'prices', image });
 export const textsOf = (d: Draft, v: { brand?: string; model?: string; size?: string }) => ({

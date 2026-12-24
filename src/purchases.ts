@@ -14,13 +14,14 @@ export async function initStore() {
   RC.configure({ apiKey, appUserID: userId() });
   onUser(async (id) => { if (id) await RC.logIn(id); else await RC.logOut(); await push(); }); // purchases made before signing in move to the account
   RC.addCustomerInfoUpdateListener((c) => { if (Object.keys(c.entitlements.active).length || get().via === 'store') push().catch(() => {}); });
+  let why = 'empty';
   try {
     for (const p of (await RC.getOfferings()).current?.availablePackages ?? []) pkgs[p.identifier as Plan] = p;
     const free = Object.values(pkgs).filter((p) => p.product.introPrice?.price === 0).map((p) => p.product.identifier);
     const can = Platform.OS === 'ios' && free.length ? await RC.checkTrialOrIntroductoryPriceEligibility(free) : null; // Google lists only offers this person can still use
     for (const id of free) if (!can || can[id]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE) trials.add(id);
-  } catch { /* offline: the plans screen says payment is not available */ }
-  set({}); track('visit', Object.keys(pkgs).length < 4 ? '-noprice' : ''); // did the store give this phone its prices?
+  } catch (e) { const x = e as { code?: string; underlyingErrorMessage?: string }; why = `${x.code ?? ''}-${x.underlyingErrorMessage?.match(/[A-Z]+_[A-Z_]+/)?.[0] ?? ''}`; /* offline: the plans screen says payment is not available */ }
+  set({}); track('visit', Object.keys(pkgs).length < 4 ? `-noprice-${why}` : ''); // did the store give this phone its prices?
   if (Object.keys((await RC.getCustomerInfo()).entitlements.active).length) await push();
 }
 export const priceOf = (plan: Plan) => { const p = pkgs[plan]?.product; return p ? { total: p.priceString, month: p.pricePerMonthString ?? '', trial: trials.has(p.identifier) } : null; };
