@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs: { only: { description: 'android, ios or both', default: both } }
 env:
+  EXPO_PUBLIC_QA: "1" # events of these runs are written as src=test
   EXPO_PUBLIC_API: "https://guidesdaily.com/apps/resale-listing-generator/api/rh"
   EXPO_PUBLIC_REVENUECAT_IOS_KEY: "appl_QbaSSuijjLleBzVyazrCgkLYMNu"
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: "goog_GwgHCNjHyjfOaJWFbEzJfBzrFGx"

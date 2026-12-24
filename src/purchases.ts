@@ -1,7 +1,7 @@
 // App Store / Google Play through RevenueCat. The server asks RevenueCat itself what is paid (op store), so the app cannot claim a plan.
 import { Platform } from 'react-native';
 import RC, { INTRO_ELIGIBILITY_STATUS, type PurchasesPackage } from 'react-native-purchases';
-import { confirmStore, onUser, userId } from './api';
+import { confirmStore, onUser, track, userId } from './api';
 import type { PRICE } from './Me';
 import { get, set } from './store';
 
@@ -20,7 +20,7 @@ export async function initStore() {
     const can = Platform.OS === 'ios' && free.length ? await RC.checkTrialOrIntroductoryPriceEligibility(free) : null; // Google lists only offers this person can still use
     for (const id of free) if (!can || can[id]?.status === INTRO_ELIGIBILITY_STATUS.INTRO_ELIGIBILITY_STATUS_ELIGIBLE) trials.add(id);
   } catch { /* offline: the plans screen says payment is not available */ }
-  set({});
+  set({}); track('visit', Object.keys(pkgs).length < 4 ? '-noprice' : ''); // did the store give this phone its prices?
   if (Object.keys((await RC.getCustomerInfo()).entitlements.active).length) await push();
 }
 export const priceOf = (plan: Plan) => { const p = pkgs[plan]?.product; return p ? { total: p.priceString, month: p.pricePerMonthString ?? '', trial: trials.has(p.identifier) } : null; };

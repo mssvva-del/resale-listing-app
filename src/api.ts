@@ -19,8 +19,9 @@ export const prices = (image: string) => call<{ prices: number[] }>({ op: 'price
 export const textsOf = (d: Draft, v: { brand?: string; model?: string; size?: string }) => ({
   vinted: { title: fill(withMarks(d.title_vinted, d.needs_size), v), body: fill(d.text_vinted, v) + (d.hashtags.length ? '\n\n' + d.hashtags.map((h) => '#' + h).join(' ') : '') }, second: { title: fill(withMarks(d.title_second, d.needs_size), v), body: fill(d.text_second, v) } });
 
-const src = Platform.OS === 'web' ? new URLSearchParams(location.search).get('utm_source') ?? '' : 'app';
-export function track(name: string) { call({ op: 'ev', name, src }).catch(() => {}); }
+const from = () => { try { const h = new URL(document.referrer).hostname; return h === location.hostname ? '' : h; } catch { return ''; } };
+const src = process.env.EXPO_PUBLIC_QA || (Platform.OS === 'web' && navigator.webdriver) ? 'test' : Platform.OS === 'web' ? new URLSearchParams(location.search).get('utm_source') || from() : 'app';
+export function track(name: string, note = '') { call({ op: 'ev', name, src: src + note }).catch(() => {}); }
 type Me = { tier: Tier; until?: string; via?: 'store' | 'web'; left: number; pay: boolean };
 export async function refresh() { try { const m = await call<Me>({ op: 'me' }); set({ tier: m.tier, until: m.until, via: m.via, left: m.left, pay: m.pay }); } catch { /* offline: keep what we know */ } }
 /** The store account of this person: the same id as on the server; undefined = not signed in. */
@@ -66,7 +67,7 @@ whenChanged(() => { clearTimeout(timer); timer = setTimeout(sync, 1500); });
 export async function start() {
   AppState.addEventListener('change', (a) => { if (a === 'active') sync(); }); // sales from the other device before you edit here
   await refresh(); sync();
-  if (Platform.OS !== 'web') return;
+  if (Platform.OS !== 'web') return; // phones: initStore
   track('visit');
   if (new URLSearchParams(location.search).get('paid')) { await waitPlan((t) => t !== 'free'); history.replaceState(null, '', location.pathname); }
 }
