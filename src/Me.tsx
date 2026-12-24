@@ -4,7 +4,7 @@ import { ApiError, checkout, deleteAccount, portal, sendCode, signIn, signOut, t
 import { M, money, price } from './core';
 import { apply, COUNTRIES, L, LANGS, T } from './i18n';
 import { say } from './errors';
-import { buy, priceOf, restore } from './purchases';
+import { buy, loadPrices, priceOf, restore } from './purchases';
 import { get, set, wipe, type State } from './store';
 import { ask, Btn, C, Card, Field, Note, Row, Seg, Sheet, Tx } from './ui';
 
@@ -20,7 +20,7 @@ export function SignIn({ done }: { done?: () => void }) {
 }
 export function Pay({ st, why, onClose }: { st: State; why: string; onClose: () => void }) {
   const [year, setYear] = useState<'y' | 'm'>('y'), [tier, setTier] = useState<'seller' | 'pro'>(['scan', 'lot', 'export'].includes(why) || st.tier === 'seller' ? 'pro' : 'seller'), [busy, setBusy] = useState(false), [err, setErr] = useState(''), [mail, setMail] = useState(false);
-  useEffect(() => { track('saw_price'); }, []);
+  useEffect(() => { track('saw_price'); loadPrices(); }, []);
   const plan = `${tier}_${year === 'y' ? 'year' : 'month'}` as keyof typeof PRICE;
   const elsewhere = st.tier !== 'free' && st.via !== (APP ? 'store' : 'web'), shop = priceOf(plan), trial = year === 'y' && st.tier === 'free' && (!APP || !!shop?.trial), cost = APP ? shop?.total ?? '' : price(PRICE[plan]);
   const inStore = async (f: () => Promise<unknown>) => { setBusy(true); setErr(''); try { await f(); if (get().tier !== st.tier) onClose(); } catch (e) { setErr(e instanceof ApiError ? say(e) : T.pay.off); } finally { setBusy(false); } };

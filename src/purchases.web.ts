@@ -5,3 +5,4 @@ export const initStore = async () => {};
 export const priceOf = (_: Plan): { total: string; month: string; trial: boolean } | null => null;
 export const buy = async (_: Plan) => false;
 export const restore = async () => {};
+export const loadPrices = async () => '';
